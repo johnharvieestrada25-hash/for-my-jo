@@ -1,0 +1,150 @@
+:root {
+    --primary-pink: #ff4d6d;
+    --bg-pink: #ffeef2;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background-color: var(--bg-pink);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow: hidden;
+    transition: background-color 1s ease;
+}
+
+/* Glassmorphism Card Effect */
+#container {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    padding: 50px;
+    border-radius: 30px;
+    box-shadow: 0 15px 35px rgba(255, 77, 109, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    z-index: 10;
+    max-width: 400px;
+    transition: all 0.5s ease;
+}
+
+h1 { color: var(--primary-pink); margin-bottom: 10px; }
+p { color: #555; font-size: 1.1rem; }
+
+.buttons {
+    margin-top: 40px;
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    height: 50px; /* Space for buttons */
+}
+
+button {
+    padding: 12px 35px;
+    font-size: 18px;
+    font-weight: bold;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+#yesBtn {
+    background-color: var(--primary-pink);
+    color: white;
+    transition: transform 0.3s ease, background-color 0.3s;
+}
+
+#yesBtn:hover {
+    transform: scale(1.1);
+    background-color: #ff758f;
+}
+
+/* Smooth movement for No button */
+#noBtn {
+    background-color: #adb5bd;
+    color: white;
+    position: absolute;
+    transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Smooth Fade-in for Letter */
+.hidden {
+    display: none;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+#letter.show {
+    display: block;
+    animation: fadeIn 1s forwards;
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.heart-icon {
+    font-size: 60px;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+/* ... keep the rest of your CSS the same ... */
+
+#container {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    padding: 50px;
+    border-radius: 30px;
+    box-shadow: 0 15px 35px rgba(255, 77, 109, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    z-index: 10;
+    max-width: 400px;
+    min-height: 300px; /* Added height to give the button room to move */
+    position: relative; /* CRITICAL: This keeps the button inside the box */
+    transition: all 0.5s ease;
+    overflow: hidden; /* Prevents the button from showing outside the rounded corners */
+}
+
+#container {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(15px);
+    padding: 50px;
+    border-radius: 30px;
+    box-shadow: 0 20px 50px rgba(255, 77, 109, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    z-index: 10;
+    max-width: 500px; /* Wider for the longer letter */
+    min-height: 400px; 
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.5s ease;
+}
+
+#noBtn {
+    background-color: #adb5bd;
+    color: white;
+    position: absolute;
+    /* This cubic-bezier creates a smooth "gliding" effect */
+    transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1); 
+    z-index: 11;
+    white-space: nowrap;
+    touch-action: none; /* Prevents zooming on mobile when tapping fast */
+}
+
+/* Add a slight hover effect to the container to make it feel alive */
+#container:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 25px 60px rgba(255, 77, 109, 0.4);
+}
